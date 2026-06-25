@@ -1,0 +1,110 @@
+/* Configuración General */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(circle, #1a0010, #050008);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Contenedor del Texto */
+.contenedor-mensaje {
+    text-align: center;
+    z-index: 10;
+    padding: 20px;
+    animation: aparecer 2s ease-out;
+}
+
+h1 {
+    color: #ff3366;
+    font-size: 3rem;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(255, 51, 102, 0.6), 
+                 0 0 20px rgba(255, 51, 102, 0.4);
+}
+
+p {
+    color: #ffffff;
+    font-size: 1.3rem;
+    max-width: 500px;
+    line-height: 1.6;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+/* Capa de los Corazones */
+.corazones-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Estructura geométrica del corazón en CSS */
+.corazon {
+    position: absolute;
+    bottom: -50px;
+    background-color: #ff3366;
+    transform: rotate(-45deg);
+    opacity: 0.8;
+    animation: flotar linear infinite;
+    box-shadow: 0 0 10px rgba(255, 51, 102, 0.5);
+}
+
+.corazon::before,
+.corazon::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: #ff3366;
+    border-radius: 50%;
+}
+
+.corazon::before {
+    top: -50%;
+    left: 0;
+}
+
+.corazon::after {
+    top: 0;
+    left: 50%;
+}
+
+/* Animaciones */
+@keyframes flotar {
+    0% {
+        transform: translateY(0) rotate(-45deg) scale(0.5);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.7;
+    }
+    90% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(-105vh) rotate(-45deg) scale(1.2);
+        opacity: 0;
+    }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

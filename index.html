@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Milagros</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- Contenedor de los corazones flotantes -->
+    <div class="corazones-bg" id="contenedor-corazones"></div>
+
+    <!-- Mensaje Principal -->
+    <div class="contenedor-mensaje">
+        <h1>¡Feliz Cumpleaños Milagros!</h1>
+        <p>Que este día esté lleno de sonrisas, amor y momentos inolvidables. ¡Un abrazo a la distancia!</p>
+    </div>
+
+    <!-- Script para generar los corazones en movimiento -->
+    <script>
+        function crearCorazon() {
+            const contenedor = document.getElementById('contenedor-corazones');
+            const corazon = document.createElement('div');
+            corazon.classList.add('corazon');
+            
+            // Posición horizontal aleatoria
+            corazon.style.left = Math.random() * 100 + "vw";
+            // Tamaño aleatorio para dar profundidad
+            const tamano = Math.random() * 20 + 10 + "px";
+            corazon.style.width = tamano;
+            corazon.style.height = tamano;
+            // Duración de la animación aleatoria
+            corazon.style.animationDuration = Math.random() * 3 + 2 + "s"; 
+            
+            contenedor.appendChild(corazon);
+
+            // Eliminar el corazón después de que termine la animación
+            setTimeout(() => {
+                corazon.remove();
+            }, 5000);
+        }
+
+        // Generar corazones continuamente
+        setInterval(crearCorazon, 300);
+    </script>
+</body>
+</html>
